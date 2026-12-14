@@ -28,9 +28,9 @@ jobs:
       OSPO_EXPLORER_TOKEN: ${{ secrets.OSPO_EXPLORER_TOKEN }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           # npm 11 (node >= 24) — npm 10 rejects the upstream lockfile over an
           # unresolved optional yaml peer; dev machines run node >= 24 too
@@ -47,11 +47,11 @@ jobs:
       - name: Build
         run: npm run build
       - name: Setup Pages
-        uses: actions/configure-pages@v4
+        uses: actions/configure-pages@v6
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: './build'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
